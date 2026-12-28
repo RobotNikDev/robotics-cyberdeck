@@ -15,8 +15,15 @@ void setup() {
     Serial.println("Firmware initialized");
 }
 
+bool isIntervalElapsed(const unsigned long currentTimeMs,
+                       const unsigned long lastExecutionMs,
+                       const unsigned long intervalMs) {
+    return currentTimeMs - lastExecutionMs >= intervalMs;
+
+}
+
 void heartbeat(const unsigned long currentTimeMs) {
-    if (currentTimeMs - lastHeartbeatMs >= HEARTBEAT_INTERVAL_MS){
+    if (isIntervalElapsed(currentTimeMs, lastHeartbeatMs, HEARTBEAT_INTERVAL_MS)) {
         Serial.println("[SYSTEM] Heartbeat...");
         lastHeartbeatMs = currentTimeMs;
         Serial.print("[SYSTEM] Uptime: ");
@@ -26,14 +33,14 @@ void heartbeat(const unsigned long currentTimeMs) {
 }
 
 void systemUpdate(const unsigned long currentTimeMs) {
-    if (currentTimeMs - lastSystemUpdateMs >= SYSTEM_UPDATE_INTERVAL_MS) {
+    if (isIntervalElapsed(currentTimeMs, lastSystemUpdateMs, SYSTEM_UPDATE_INTERVAL_MS)) {
         Serial.println("[SYSTEM] Update");
         lastSystemUpdateMs = currentTimeMs;
     }
 }
 
 void diagnostic(const unsigned long currentTimeMs) {
-     if (currentTimeMs - lastDiagnosticMs >= DIAGNOSTICS_INTERVAL_MS) {
+     if (isIntervalElapsed(currentTimeMs, lastDiagnosticMs, DIAGNOSTICS_INTERVAL_MS)) {
         Serial.println("[DIAGNOSTICS] Snapshot");
         lastDiagnosticMs = currentTimeMs;
     }
